@@ -101,13 +101,14 @@ export default function Projects() {
                 <span>DEMO</span>
               </a>
               <a
-                href={project.github === 'ADD GITHUB URL' ? '#' : project.github}
-                onClick={(e) => { if (project.github === 'ADD GITHUB URL') e.preventDefault(); }}
-                className={`proj-link ${project.github === 'ADD GITHUB URL' ? 'placeholder-link' : ''}`}
-                title={project.github === 'ADD GITHUB URL' ? 'Placeholder - Add your GitHub link' : 'View Code'}
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="proj-link"
+                title="View Code on GitHub"
               >
                 <GithubIcon size={16} />
-                <span>{project.github === 'ADD GITHUB URL' ? 'ADD GITHUB URL' : 'SOURCE'}</span>
+                <span>SOURCE</span>
               </a>
             </div>
           </div>

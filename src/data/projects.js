@@ -15,7 +15,7 @@ export const projects = [
     status: "Academic Project",
     year: "First/Second Year",
     link: "#",
-    github: "ADD GITHUB URL"
+    github: "https://github.com/cyrilraj-uni"
   },
   {
     id: "02",
@@ -33,7 +33,7 @@ export const projects = [
     status: "Academic Exploration",
     year: "Second Year",
     link: "#",
-    github: "ADD GITHUB URL"
+    github: "https://github.com/cyrilraj-uni"
   },
   {
     id: "03",
@@ -51,7 +51,7 @@ export const projects = [
     status: "Prototype Concept",
     year: "Second Year",
     link: "#",
-    github: "ADD GITHUB URL"
+    github: "https://github.com/cyrilraj-uni"
   },
   {
     id: "04",
@@ -69,7 +69,7 @@ export const projects = [
     status: "Research Direction & Concept",
     year: "Second Year",
     link: "#",
-    github: "ADD GITHUB URL"
+    github: "https://github.com/cyrilraj-uni"
   },
   {
     id: "05",
@@ -87,7 +87,7 @@ export const projects = [
     status: "Completed (Earlier Project)",
     year: "First Year",
     link: "#",
-    github: "ADD GITHUB URL"
+    github: "https://github.com/cyrilraj-uni"
   },
   {
     id: "06",
@@ -105,7 +105,7 @@ export const projects = [
     status: "Portfolio Showcase",
     year: "First/Second Year",
     link: "#",
-    github: "ADD GITHUB URL"
+    github: "https://github.com/cyrilraj-uni"
   },
   {
     id: "07",
@@ -123,6 +123,6 @@ export const projects = [
     status: "Ongoing Practice",
     year: "Ongoing",
     link: "#",
-    github: "ADD GITHUB URL"
+    github: "https://github.com/cyrilraj-uni"
   }
 ];

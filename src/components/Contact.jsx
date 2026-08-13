@@ -1,12 +1,19 @@
 import React, { useState } from 'react';
-import { Send, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { Send, AlertCircle, CheckCircle2, Loader2 } from 'lucide-react';
 
-const CONTACT_EMAIL = "ADD_YOUR_EMAIL_HERE"; // User can replace this with their actual email
+// INSTRUCTIONS FOR WEB3FORMS:
+// To receive contact form emails directly in your inbox:
+// 1. Visit https://web3forms.com/ and enter your email to get a free Access Key.
+// 2. Paste your Access Key below.
+// If the key is left as "YOUR_ACCESS_KEY_HERE", the form will gracefully fall back to opening your local email client with all fields pre-filled.
+const WEB3FORMS_ACCESS_KEY = "YOUR_ACCESS_KEY_HERE";
+const FALLBACK_CONTACT_EMAIL = "cyrilraj.p.ece@gmail.com"; 
 
 export default function Contact() {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [errors, setErrors] = useState({});
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSending, setIsSending] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState(null); // 'success', 'error', 'mailto'
 
   const validate = () => {
     const newErrors = {};
@@ -24,30 +31,65 @@ export default function Contact() {
     return newErrors;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
-      setIsSubmitted(false);
+      setSubmitStatus(null);
       return;
     }
 
     setErrors({});
     
-    // Construct mailto link as a working static form handler
-    const subject = encodeURIComponent(`Portfolio Inquiry from ${formData.name}`);
-    const body = encodeURIComponent(
-      `Name: ${formData.name}\n` +
-      `Email: ${formData.email}\n\n` +
-      `Message:\n${formData.message}`
-    );
-    
-    // Trigger mailto redirection
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
-    
-    setIsSubmitted(true);
-    setFormData({ name: '', email: '', message: '' });
+    // Check if a Web3Forms key has been provided
+    if (WEB3FORMS_ACCESS_KEY && WEB3FORMS_ACCESS_KEY !== "YOUR_ACCESS_KEY_HERE") {
+      setIsSending(true);
+      setSubmitStatus(null);
+      
+      try {
+        const response = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY,
+            name: formData.name,
+            email: formData.email,
+            message: formData.message,
+            subject: `Portfolio Contact from ${formData.name}`,
+            from_name: "Cyril Raj Portfolio"
+          })
+        });
+        
+        const result = await response.json();
+        if (result.success) {
+          setSubmitStatus('success');
+          setFormData({ name: '', email: '', message: '' });
+        } else {
+          setSubmitStatus('error');
+        }
+      } catch (error) {
+        setSubmitStatus('error');
+      } finally {
+        setIsSending(false);
+      }
+    } else {
+      // Fallback: Construct mailto link to open client email
+      const subject = encodeURIComponent(`Portfolio inquiry from ${formData.name}`);
+      const body = encodeURIComponent(
+        `Name: ${formData.name}\n` +
+        `Email: ${formData.email}\n\n` +
+        `Message:\n${formData.message}`
+      );
+      
+      window.location.href = `mailto:${FALLBACK_CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+      
+      setSubmitStatus('mailto');
+      setFormData({ name: '', email: '', message: '' });
+    }
   };
 
   const handleChange = (e) => {
@@ -81,12 +123,14 @@ export default function Contact() {
             <span className="lbl">// TRANSMISSION_CHANNELS</span>
             <div className="channels-list">
               <div className="channel-item">
-                <span className="ch-name">FORM_MODE:</span>
-                <span className="ch-val">MAILTO_REDIRECT</span>
+                <span className="ch-name">TRANSMITTER:</span>
+                <span className="ch-val font-mono">
+                  {WEB3FORMS_ACCESS_KEY !== "YOUR_ACCESS_KEY_HERE" ? "WEB3FORMS_API" : "MAILTO_CLIENT_REDIRECT"}
+                </span>
               </div>
               <div className="channel-item">
-                <span className="ch-name">DESTINATION:</span>
-                <span className="ch-val">{CONTACT_EMAIL}</span>
+                <span className="ch-name">FALLBACK_EMAIL:</span>
+                <span className="ch-val">{FALLBACK_CONTACT_EMAIL}</span>
               </div>
               <div className="channel-item">
                 <span className="ch-name">ENCRYPTION:</span>
@@ -110,6 +154,7 @@ export default function Contact() {
                 className={`form-input ${errors.name ? 'error' : ''}`}
                 placeholder="Enter your name"
                 aria-required="true"
+                disabled={isSending}
               />
               {errors.name && (
                 <div className="form-error-msg">
@@ -130,6 +175,7 @@ export default function Contact() {
                 className={`form-input ${errors.email ? 'error' : ''}`}
                 placeholder="Enter your email"
                 aria-required="true"
+                disabled={isSending}
               />
               {errors.email && (
                 <div className="form-error-msg">
@@ -150,6 +196,7 @@ export default function Contact() {
                 placeholder="Write your message..."
                 rows="5"
                 aria-required="true"
+                disabled={isSending}
               ></textarea>
               {errors.message && (
                 <div className="form-error-msg">
@@ -159,15 +206,38 @@ export default function Contact() {
               )}
             </div>
 
-            <button type="submit" className="btn btn-primary btn-submit">
-              <Send size={16} />
-              <span>SEND TRANSMISSION</span>
+            <button type="submit" className="btn btn-primary btn-submit" disabled={isSending}>
+              {isSending ? (
+                <>
+                  <Loader2 size={16} className="spin-slow" />
+                  <span>TRANSMITTING...</span>
+                </>
+              ) : (
+                <>
+                  <Send size={16} />
+                  <span>SEND TRANSMISSION</span>
+                </>
+              )}
             </button>
 
-            {isSubmitted && (
+            {submitStatus === 'success' && (
               <div className="form-success-alert">
                 <CheckCircle2 size={16} />
-                <span>Redirecting to email client...</span>
+                <span>Message transmitted successfully! I will get back to you soon.</span>
+              </div>
+            )}
+
+            {submitStatus === 'mailto' && (
+              <div className="form-success-alert">
+                <CheckCircle2 size={16} />
+                <span>Redirecting to your email client to send message...</span>
+              </div>
+            )}
+
+            {submitStatus === 'error' && (
+              <div className="form-error-alert">
+                <AlertCircle size={16} />
+                <span>Transmission failed. Opening fallback email client...</span>
               </div>
             )}
           </form>

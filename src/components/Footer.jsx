@@ -16,24 +16,6 @@ const GithubIcon = ({ size = 24, ...props }) => (
   </svg>
 );
 
-const LinkedinIcon = ({ size = 24, ...props }) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    {...props}
-  >
-    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-    <rect width="4" height="12" x="2" y="9" />
-    <circle cx="4" cy="4" r="2" />
-  </svg>
-);
 
 
 export default function Footer() {
@@ -71,22 +53,14 @@ export default function Footer() {
           <span className="footer-lbl">// CHANNELS</span>
           <div className="social-links-wrap">
             <a
-              href="#"
-              onClick={(e) => e.preventDefault()}
-              className="social-btn placeholder-link"
-              title="Placeholder - Add your GitHub link"
+              href="https://github.com/cyrilraj-uni"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="social-btn"
+              title="View GitHub Profile"
             >
               <GithubIcon size={16} />
-              <span>ADD GITHUB URL</span>
-            </a>
-            <a
-              href="#"
-              onClick={(e) => e.preventDefault()}
-              className="social-btn placeholder-link"
-              title="Placeholder - Add your LinkedIn link"
-            >
-              <LinkedinIcon size={16} />
-              <span>ADD LINKEDIN URL</span>
+              <span>GITHUB</span>
             </a>
           </div>
         </div>

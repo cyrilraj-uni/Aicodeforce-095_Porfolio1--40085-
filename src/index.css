@@ -622,21 +622,22 @@ body.light-mode .navbar {
 }
 
 .avatar-placeholder {
-  width: 50px;
-  height: 50px;
+  width: 70px;
+  height: 70px;
   border: 1px solid var(--accent-color);
-  background: var(--accent-muted);
   border-radius: 4px;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
+  background-color: var(--bg-primary);
 }
 
-.avatar-text {
-  font-family: var(--font-tech);
-  font-size: 1.25rem;
-  font-weight: bold;
-  color: var(--accent-color);
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
 }
 
 .profile-name {
@@ -1541,6 +1542,21 @@ body.light-mode .award-icon-wrap {
   font-family: var(--font-mono);
   margin-top: 1.25rem;
 }
+
+.form-error-alert {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  border-radius: 4px;
+  padding: 0.75rem 1rem;
+  color: #f87171;
+  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  margin-top: 1.25rem;
+}
+
 
 /* Footer Section Styling */
 .footer {

@@ -1,4 +1,5 @@
 import React from 'react';
+import profileImg from '../assets/profile.jpg';
 
 export default function Hero() {
   const scrollToSection = (id) => {
@@ -36,7 +37,7 @@ export default function Hero() {
             
             <div className="profile-header">
               <div className="avatar-placeholder">
-                <span className="avatar-text">CR</span>
+                <img src={profileImg} alt="P. Cyril Raj" className="avatar-img" />
               </div>
               <div className="profile-meta">
                 <h3 className="profile-name">P. CYRIL RAJ</h3>
