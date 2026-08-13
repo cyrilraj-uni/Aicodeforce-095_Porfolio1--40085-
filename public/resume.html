@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P_Cyril_Raj_Resume</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #ffffff;
+      --text-primary: #111111;
+      --text-secondary: #4b5563;
+      --text-muted: #9ca3af;
+      --accent: #007c8a;
+      --border: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.4;
+      padding: 2.5rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    /* Print control header */
+    .print-header {
+      background-color: #f3f4f6;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem;
+      margin-bottom: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .print-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .print-btn {
+      background-color: var(--accent);
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .print-btn:hover {
+      background-color: #00636e;
+    }
+
+    /* Resume Structure */
+    header {
+      border-bottom: 2px solid var(--text-primary);
+      padding-bottom: 1.5rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .header-left h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .header-left p {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--accent);
+      margin-top: 0.25rem;
+    }
+
+    .header-right {
+      text-align: right;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .header-right a {
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .header-right a:hover {
+      text-decoration: underline;
+    }
+
+    .resume-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 2rem;
+    }
+
+    /* Column Styles */
+    .left-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+      border-left: 1px solid var(--border);
+      padding-left: 2rem;
+    }
+
+    section {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid var(--text-primary);
+      padding-bottom: 0.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Left Column Details */
+    .skills-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .skills-cat {
+      font-size: 0.8rem;
+    }
+
+    .skills-cat-title {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.15rem;
+    }
+
+    .skills-cat-tags {
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+    }
+
+    .hackathon-item {
+      font-size: 0.8rem;
+    }
+
+    .hackathon-title {
+      font-weight: 600;
+    }
+
+    .hackathon-meta {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--text-muted);
+    }
+
+    /* Right Column Details */
+    .summary-text {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .edu-item, .proj-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .edu-header, .proj-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .edu-title, .proj-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .edu-inst, .proj-cat {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--accent);
+    }
+
+    .edu-period, .proj-period {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .edu-desc, .proj-desc {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .bullet-list {
+      list-style: none;
+      padding-left: 0.75rem;
+    }
+
+    .bullet-list li {
+      font-size: 0.775rem;
+      color: var(--text-secondary);
+      position: relative;
+      margin-bottom: 0.15rem;
+    }
+
+    .bullet-list li::before {
+      content: "•";
+      color: var(--accent);
+      position: absolute;
+      left: -0.75rem;
+    }
+
+    @media print {
+      body {
+        padding: 0;
+      }
+      .print-header {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Print helper banner (hidden during PDF print) -->
+  <div class="print-header">
+    <span class="print-title">PROMPTING SYSTEM // PRINT CV TO PDF</span>
+    <button class="print-btn" onclick="window.print()">SAVE AS PDF</button>
+  </div>
+
+  <header>
+    <div class="header-left">
+      <h1>P. Cyril Raj</h1>
+      <p>Second-Year B.Tech ECE Student</p>
+    </div>
+    <div class="header-right">
+      <div>Email: <a href="mailto:pentareddy.cyrilraj@klh.edu.in">pentareddy.cyrilraj@klh.edu.in</a></div>
+      <div>GitHub: <a href="https://github.com/cyrilraj-uni" target="_blank">github.com/cyrilraj-uni</a></div>
+      <div>Location: KLH Aziz Nagar, Hyderabad, India</div>
+    </div>
+  </header>
+
+  <div class="resume-grid">
+    <!-- Left Column (Compact Meta) -->
+    <div class="left-col">
+      <section>
+        <h2>Skills</h2>
+        <div class="skills-block">
+          <div class="skills-cat">
+            <div class="skills-cat-title">PROGRAMMING</div>
+            <div class="skills-cat-tags">C, Python, JavaScript, Java</div>
+          </div>
+          <div class="skills-cat">
+            <div class="skills-cat-title">WEB DEV</div>
+            <div class="skills-cat-tags">HTML5, CSS3, React</div>
+          </div>
+          <div class="skills-cat">
+            <div class="skills-cat-title">ELECTRONICS</div>
+            <div class="skills-cat-tags">Analog & Digital Electronics, Signals, RF Communications</div>
+          </div>
+          <div class="skills-cat">
+            <div class="skills-cat-title">AI / ML</div>
+            <div class="skills-cat-tags">Ensemble Learning, Explainable AI, Computer Vision</div>
+          </div>
+          <div class="skills-cat">
+            <div class="skills-cat-title">ROBOTICS / IoT</div>
+            <div class="skills-cat-tags">Sensor Networks, Autonomous Navigation, Robot Simulation, Mesh Communications</div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Hackathons</h2>
+        <div class="skills-block">
+          <div class="hackathon-item">
+            <div class="hackathon-title">AlgoMath Hackathon</div>
+            <div class="hackathon-meta">PARTICIPANT // FIRST YEAR</div>
+          </div>
+          <div class="hackathon-item">
+            <div class="hackathon-title">ECE Hackathon — KLH</div>
+            <div class="hackathon-meta">PARTICIPANT // FIRST YEAR</div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Interests</h2>
+        <div class="skills-block" style="font-size: 0.8rem; color: var(--text-secondary);">
+          <div>• Robotics & Simulation</div>
+          <div>• IoT Networks & Sensors</div>
+          <div>• Explainable Artificial Intelligence</div>
+          <div>• Photography & Framing</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Right Column (Details) -->
+    <div class="right-col">
+      <section>
+        <h2>Profile Summary</h2>
+        <p class="summary-text">
+          Second-year B.Tech Electronics and Communication Engineering student interested in the intersections of circuit design, robotics, IoT configurations, and intelligent software systems. Enthusiastic explorer of hands-on prototyping, logic workflows, and accessible interface designs.
+        </p>
+      </section>
+
+      <section>
+        <h2>Education</h2>
+        <div class="edu-item">
+          <div class="edu-header">
+            <span class="edu-title">B.Tech in Electronics and Communication</span>
+            <span class="edu-period">2024 - Present</span>
+          </div>
+          <span class="edu-inst">KLH Aziz Nagar // Second Year</span>
+          <p class="edu-desc">Core studies in circuitry, signal processing, logic architectures, and software interfaces.</p>
+        </div>
+        <div class="edu-item">
+          <div class="edu-header">
+            <span class="edu-title">Intermediate Education</span>
+            <span class="edu-period">Completed</span>
+          </div>
+          <span class="edu-inst">EJC</span>
+        </div>
+        <div class="edu-item">
+          <div class="edu-header">
+            <span class="edu-title">Secondary Schooling</span>
+            <span class="edu-period">Completed</span>
+          </div>
+          <span class="edu-inst">St. Paul's High School</span>
+        </div>
+      </section>
+
+      <section>
+        <h2>Key Projects</h2>
+        <div class="proj-item">
+          <div class="proj-header">
+            <span class="proj-title">Dual-Mode Wireless Audio System</span>
+            <span class="proj-period">Analog Electronics</span>
+          </div>
+          <p class="proj-desc">Academic circuit design integrating RF/optical transmission, pre-amplifiers, and signal filters.</p>
+        </div>
+        <div class="proj-item">
+          <div class="proj-header">
+            <span class="proj-title">Explainable Risk Prediction ML Model</span>
+            <span class="proj-period">Machine Learning</span>
+          </div>
+          <p class="proj-desc">Ensemble risk predication algorithms (XGBoost, Random Forests) using SHAP attribution details.</p>
+        </div>
+        <div class="proj-item">
+          <div class="proj-header">
+            <span class="proj-title">IoT Warning & Autonomous Patrol Robot</span>
+            <span class="proj-period">Robotics & IoT Concept</span>
+          </div>
+          <p class="proj-desc">Disaster early detection sensors interacting with mobile patrol inspect nodes and community reporting logs.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Automatically trigger browser print dialog shortly after loading
+    window.onload = () => {
+      setTimeout(() => {
+        window.print();
+      }, 500);
+    }
+  </script>
+</body>
+</html>

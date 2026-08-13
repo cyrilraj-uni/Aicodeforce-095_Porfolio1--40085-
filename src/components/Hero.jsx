@@ -24,6 +24,9 @@ export default function Hero() {
             <button onClick={() => scrollToSection('projects')} className="btn btn-primary">
               VIEW PROJECTS
             </button>
+            <a href="/resume.html" target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
+              DOWNLOAD RESUME
+            </a>
             <button onClick={() => scrollToSection('contact')} className="btn btn-secondary">
               CONTACT ME
             </button>

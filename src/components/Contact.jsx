@@ -7,7 +7,7 @@ import { Send, AlertCircle, CheckCircle2, Loader2 } from 'lucide-react';
 // 2. Paste your Access Key below.
 // If the key is left as "YOUR_ACCESS_KEY_HERE", the form will gracefully fall back to opening your local email client with all fields pre-filled.
 const WEB3FORMS_ACCESS_KEY = "YOUR_ACCESS_KEY_HERE";
-const FALLBACK_CONTACT_EMAIL = "cyrilraj.p.ece@gmail.com"; 
+const FALLBACK_CONTACT_EMAIL = "pentareddy.cyrilraj@klh.edu.in"; 
 
 export default function Contact() {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });

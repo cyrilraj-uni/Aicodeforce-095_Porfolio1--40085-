@@ -44,6 +44,16 @@ export default function Navbar({ activeSection, theme, toggleTheme }) {
             </a>
           ))}
           
+          <a
+            href="/resume.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="nav-link resume-nav-btn"
+            title="Open printable CV / Save to PDF"
+          >
+            RESUME
+          </a>
+          
           <button className="theme-toggle-btn" onClick={toggleTheme} aria-label="Toggle theme">
             {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
           </button>
@@ -77,6 +87,15 @@ export default function Navbar({ activeSection, theme, toggleTheme }) {
               {item.label}
             </a>
           ))}
+          <a
+            href="/resume.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mobile-nav-link resume-nav-btn"
+            onClick={() => setIsOpen(false)}
+          >
+            RESUME (PDF/PRINT)
+          </a>
         </div>
       </div>
     </nav>
